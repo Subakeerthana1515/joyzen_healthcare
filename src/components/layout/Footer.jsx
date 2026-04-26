@@ -1,6 +1,6 @@
 import React from 'react';
 
-const FooterSection = () => {
+const Footer = () => {
   return (
     <footer 
       className="w-full relative bg-cover bg-center bg-no-repeat border-t border-white/10"
@@ -35,4 +35,4 @@ const FooterSection = () => {
   );
 };
 
-export default FooterSection;
+export default Footer;

@@ -1,6 +1,6 @@
 import React from 'react';
 
-const ModernLifeSection = () => {
+const ModernLife = () => {
   return (
     <section 
       className="w-full relative bg-white bg-cover bg-center bg-no-repeat"
@@ -49,4 +49,4 @@ const ModernLifeSection = () => {
   );
 };
 
-export default ModernLifeSection;
+export default ModernLife;

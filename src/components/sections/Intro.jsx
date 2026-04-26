@@ -1,6 +1,6 @@
 import React from 'react';
 
-const IntroSection = () => {
+const Intro = () => {
   return (
     <section 
       className="w-full relative bg-white bg-cover bg-center bg-no-repeat"
@@ -29,4 +29,4 @@ const IntroSection = () => {
   );
 };
 
-export default IntroSection;
+export default Intro;

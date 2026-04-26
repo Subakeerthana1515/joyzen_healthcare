@@ -1,7 +1,7 @@
 import React from 'react';
-import Button from '../../components/ui/Button';
+import Button from '../ui/Button';
 
-const BookCallSection = () => {
+const CTA = () => {
   return (
     <section 
       className="w-full relative bg-cover bg-center bg-no-repeat"
@@ -82,4 +82,4 @@ const BookCallSection = () => {
   );
 };
 
-export default BookCallSection;
+export default CTA;

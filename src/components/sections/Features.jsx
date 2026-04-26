@@ -1,6 +1,6 @@
 import React from 'react';
 
-const FeaturesSection = () => {
+const Features = () => {
   return (
     <section 
       className="w-full relative bg-cover bg-center bg-no-repeat"
@@ -94,4 +94,4 @@ const FeaturesSection = () => {
   );
 };
 
-export default FeaturesSection;
+export default Features;
