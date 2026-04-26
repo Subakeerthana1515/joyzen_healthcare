@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Global Text Colors */
+    --text-primary: #ffffff;
+    --text-secondary: #000000;
+    
+    /* Global Background Colors */
+    --bg-main: #000000;
+    --bg-card: #ffffff;
+    --bg-overlay: #ebebeb33;
+    --bg-glass: #ffffff0a;
+    
+    /* Global Border Colors */
+    --border-primary: #ffffff19;
+    
+    /* Typography Variables - Font Sizes */
+    --font-size-xs: 11px;
+    --font-size-sm: 14px;
+    --font-size-base: 16px;
+    --font-size-lg: 18px;
+    --font-size-xl: 20px;
+    --font-size-2xl: 28px;
+    --font-size-3xl: 40px;
+    --font-size-4xl: 50px;
+    --font-size-5xl: 60px;
+    --font-size-6xl: 80px;
+    
+    /* Typography Variables - Font Weights */
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    
+    /* Typography Variables - Line Heights */
+    --line-height-xs: 15px;
+    --line-height-sm: 19px;
+    --line-height-base: 20px;
+    --line-height-md: 22px;
+    --line-height-lg: 24px;
+    --line-height-xl: 30px;
+    --line-height-2xl: 38px;
+    --line-height-3xl: 44px;
+    --line-height-4xl: 52px;
+    --line-height-5xl: 62px;
+    --line-height-6xl: 82px;
+    
+    /* Typography Variables - Font Families */
+    --font-family-primary: 'Satoshi', sans-serif;
+    --font-family-secondary: 'Epilogue', serif;
+    
+    /* Spacing Variables - Margins */
+    --margin-xs: 4px;
+    --margin-sm: 12px;
+    --margin-md: 24px;
+    --margin-lg: 40px;
+    --margin-xl: 42px;
+    --margin-2xl: 50px;
+    --margin-3xl: 60px;
+    --margin-4xl: 106px;
+    --margin-5xl: 124px;
+    --margin-6xl: 132px;
+    --margin-7xl: 166px;
+    --margin-8xl: 184px;
+    --margin-9xl: 192px;
+    
+    /* Spacing Variables - Padding */
+    --padding-xs: 6px;
+    --padding-sm: 12px;
+    --padding-md: 16px;
+    --padding-lg: 18px;
+    --padding-xl: 26px;
+    --padding-2xl: 30px;
+    --padding-3xl: 34px;
+    --padding-4xl: 36px;
+    --padding-5xl: 40px;
+    --padding-6xl: 50px;
+    --padding-7xl: 56px;
+    --padding-8xl: 66px;
+    --padding-9xl: 90px;
+    --padding-10xl: 100px;
+    --padding-11xl: 104px;
+    --padding-12xl: 116px;
+    --padding-13xl: 258px;
+    
+    /* Spacing Variables - Gap */
+    --gap-xs: 2px;
+    --gap-sm: 8px;
+    --gap-md: 12px;
+    --gap-lg: 14px;
+    --gap-xl: 18px;
+    --gap-2xl: 20px;
+    --gap-3xl: 24px;
+    --gap-4xl: 26px;
+    --gap-5xl: 36px;
+    --gap-6xl: 50px;
+    --gap-7xl: 428px;
+    --gap-8xl: 534px;
+    
+    /* Border Radius Variables */
+    --radius-sm: 20px;
+    --radius-md: 24px;
+    --radius-lg: 170px;
+    
+    /* Border Width Variables */
+    --border-width-thin: 1px;
+    
+    /* Component - Header Variables */
+    --header-text: var(--text-primary);
+    --header-bg: transparent;
+    
+    /* Component - Logo Variables */
+    --logo-width: 152px;
+    
+    /* Component - Menu Variables */
+    --menu-text: var(--text-primary);
+    --menu-item-bg: var(--bg-overlay);
+    --menu-item-radius: var(--radius-sm);
+    
+    /* Component - Button Variables */
+    --button-primary-bg: var(--bg-card);
+    --button-primary-text: var(--text-secondary);
+    --button-secondary-bg: var(--bg-glass);
+    --button-secondary-text: var(--text-primary);
+    --button-radius: var(--radius-md);
+  }
+}
+
+@layer utilities {
+  /* Custom utility classes */
+  .glass-effect {
+    background: var(--bg-glass);
+    backdrop-filter: blur(10px);
+  }
+  
+  .text-gradient {
+    background: linear-gradient(135deg, #ffffff 0%, #ebebeb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
