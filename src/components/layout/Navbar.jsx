@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 /* 🔹 Reusable Glass Pill Component */
 const GlassPill = ({ text }) => {
@@ -43,9 +43,11 @@ const GlassPill = ({ text }) => {
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileCtaActive, setMobileCtaActive] = useState(false);
+  const mobileCtaTimerRef = useRef(null);
 
   // 🔥 NEW: active state
-  const [activeItem, setActiveItem] = useState("null");
+  const [activeItem, setActiveItem] = useState(null);
 
   const menuItems = [
     { id: 1, text: "About" },
@@ -54,16 +56,39 @@ const Navbar = () => {
     { id: 4, text: "Products" },
   ];
 
+  useEffect(() => {
+    return () => {
+      if (mobileCtaTimerRef.current) {
+        window.clearTimeout(mobileCtaTimerRef.current);
+      }
+    };
+  }, []);
+
+  const triggerMobileCtaPulse = () => {
+    setMobileCtaActive(true);
+
+    if (mobileCtaTimerRef.current) {
+      window.clearTimeout(mobileCtaTimerRef.current);
+    }
+
+    mobileCtaTimerRef.current = window.setTimeout(() => {
+      setMobileCtaActive(false);
+    }, 700);
+  };
+
   return (
     <header className="w-full relative z-50">
-      <div className="w-full max-w-full pl-2 pr-4 sm:pr-6 md:pr-8 lg:pr-12 py-4 md:py-6">
-        <div className="w-full flex items-center justify-between px-4 sm:px-6 md:px-8 lg:px-12">
+     <div className="w-full py-4 md:py-6">
+  <div className="
+    w-full flex items-center justify-between
+    px-4 sm:px-6 md:px-8 lg:px-12
+  ">
 
           {/* Logo */}
           <img
             src="/images/img_header_logo.svg"
             alt="Joyzen"
-            className="h-8 sm:h-9 md:h-10 w-auto relative -left-[110px]"
+            className="h-8 sm:h-9 md:h-10 w-auto relative "
           />
 
           {/* Desktop Menu */}
@@ -159,18 +184,51 @@ const Navbar = () => {
               ))}
 
               {/* Mobile CTA */}
-              <button className="
-                mt-3 w-full flex items-center justify-center gap-2
-                px-4 py-2.5 rounded-full
+              <button
+                type="button"
+                onPointerDown={triggerMobileCtaPulse}
+                onPointerUp={triggerMobileCtaPulse}
+                onPointerCancel={() => setMobileCtaActive(false)}
+                onBlur={() => setMobileCtaActive(false)}
+                className={`
+                  group mt-3 w-full flex items-center justify-center gap-2
+                  px-4 py-2.5 rounded-full relative overflow-hidden
 
-                text-white font-satoshi text-sm font-medium
+                  text-white font-satoshi text-sm font-medium
 
-                backdrop-blur-[12px]
-                bg-white/15
-                border border-white/30
+                  bg-white/15 backdrop-blur-[14px] border border-white/30
+                  shadow-[0_8px_24px_rgba(0,0,0,0.12),inset_0_1px_1px_rgba(255,255,255,0.4)]
 
-                transition-all duration-300 ease-out
-              ">
+                  transition-all duration-300 ease-out
+
+                  hover:bg-white/20
+                  hover:border-white/50
+                  hover:shadow-[0_16px_40px_rgba(0,0,0,0.18),inset_0_1px_2px_rgba(255,255,255,0.6)]
+
+                  active:bg-white/20
+                  active:scale-[0.99]
+
+                  ${mobileCtaActive ? 'bg-white/20 border-white/50 scale-[1.01]' : ''}
+                `}
+              >
+                <span className="
+                  pointer-events-none absolute inset-0 rounded-full
+                  bg-gradient-to-b from-white/50 to-white/5
+                  opacity-40
+                " />
+
+                <span className="absolute inset-0 rounded-full pointer-events-none overflow-hidden">
+                  <span className={`
+                    absolute top-0 left-[-120%] w-[40%] h-full
+                    bg-gradient-to-r from-transparent via-white/30 to-transparent
+                    opacity-0
+                    transition-all duration-700 ease-out
+                    ${mobileCtaActive ? 'left-[120%] opacity-100' : ''}
+                    group-active:left-[120%]
+                    group-active:opacity-100
+                  `} />
+                </span>
+
                 Book Clarity Call
               </button>
 

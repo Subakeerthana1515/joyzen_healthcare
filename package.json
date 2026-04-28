@@ -3,36 +3,6 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "rocketCritical": {
-    "dependencies": [
-      "react",
-      "react-dom",
-      "prop-types",
-      "react-router-dom",
-      "@dhiwise/component-tagger",
-      "@tailwindcss/typography",
-      "recharts"
-    ],
-    "devDependencies": [
-      "@vitejs/plugin-react",
-      "vite",
-      "tailwindcss",
-      "autoprefixer",
-      "postcss",
-      "eslint",
-      "prettier"
-    ],
-    "scripts": [
-      "start",
-      "build",
-      "preview",
-      "serve",
-      "lint",
-      "lint:fix",
-      "format"
-    ],
-    "warning": "🚨 CRITICAL: DO NOT REMOVE OR MODIFY ABOVE DEPENDENCIES - Required for app functionality"
-  },
   "scripts": {
     "start": "vite",
     "build": "vite build",
@@ -46,7 +16,6 @@
     "react-helmet": "^6.1.0",
     "prop-types": "^15.8.1",
     "react-router-dom": "6.0.2",
-    "@dhiwise/component-tagger": "^1.0.15",
     "@tailwindcss/typography": "^0.5.16",
     "recharts": "^2.15.2",
     "tailwind-merge": "^3.3.1",

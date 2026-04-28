@@ -11,12 +11,12 @@ function App() {
   return (
     <>
       <Helmet>
-        <title>Integrated Reproductive & Long-Term Healthcare | Joyzen Healthcare</title>
+        <title>Joyzen Health System</title>
         <meta
           name="description"
           content="Joyzen Healthcare offers integrated reproductive and long-term care connecting hormones, fertility, and wellness. Experience continuous root-cause focused treatment with the same provider throughout your health journey."
         />
-        <meta property="og:title" content="Integrated Reproductive & Long-Term Healthcare | Joyzen Healthcare" />
+        <meta property="og:title" content="Joyzen Health System" />
         <meta property="og:description" content="Joyzen Healthcare offers integrated reproductive and long-term care connecting hormones, fertility, and wellness. Experience continuous root-cause focused treatment with the same provider throughout your health journey." />
       </Helmet>
 
