@@ -11,7 +11,8 @@ const Hero = () => {
         className="
           absolute inset-0 w-full h-full
           object-cover
-          object-[center_top] md:object-center
+          object-[center_20%] sm:object-[center_16%] md:object-[center_12%] lg:object-[center_8%]
+          hero-pan-mobile
         "
       />
 
@@ -59,6 +60,7 @@ const Hero = () => {
                   drop-shadow-[0_2px_10px_rgba(0,0,0,0.25)]
                 "
               >
+                Joyzen is not a clinic.<br />
                 It is a new way of delivering reproductive healthcare.
               </p>
 
@@ -94,6 +96,34 @@ const Hero = () => {
         ></div>
 
       </div>
+
+      <style>{`
+        @keyframes heroPanMobile {
+          0% {
+            object-position: 0% 20%;
+          }
+
+          100% {
+            object-position: 100% 20%;
+          }
+        }
+
+        .hero-pan-mobile {
+          will-change: object-position;
+        }
+
+        @media (max-width: 767px) {
+          .hero-pan-mobile {
+            animation: heroPanMobile 24s ease-in-out infinite alternate;
+          }
+        }
+
+        @media (min-width: 768px) {
+          .hero-pan-mobile {
+            animation: none;
+          }
+        }
+      `}</style>
 
     </section>
   );

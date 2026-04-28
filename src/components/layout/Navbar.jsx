@@ -1,13 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 
 /* 🔹 Reusable Glass Pill Component */
-const GlassPill = ({ text }) => {
+const GlassPill = ({ text, active, onClick }) => {
   return (
     <button
+      onClick={onClick}
       className="
         group
         relative px-5 py-2 rounded-full
-        text-white text-sm font-medium font-satoshi
+        text-white text-[16px] md:text-[17px] font-medium font-satoshi
 
         bg-transparent border border-transparent
 
@@ -19,22 +20,9 @@ const GlassPill = ({ text }) => {
         hover:shadow-[0_8px_20px_rgba(0,0,0,0.12)]
       "
     >
-      {/* 🔥 Real glass edge (TOP LIGHT + BOTTOM SHADOW) */}
-      <span className="
-        pointer-events-none absolute inset-0 rounded-full
-        opacity-0 group-hover:opacity-100
-        transition-all duration-300
+      <span className="pointer-events-none absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-[inset_0_2px_2px_rgba(255,255,255,0.6),inset_0_-2px_3px_rgba(0,0,0,0.15)]"></span>
 
-        shadow-[inset_0_2px_2px_rgba(255,255,255,0.6),inset_0_-2px_3px_rgba(0,0,0,0.15)]
-      "></span>
-
-      {/* Optional subtle border for structure */}
-      <span className="
-        pointer-events-none absolute inset-0 rounded-full
-        border border-white/30
-        opacity-0 group-hover:opacity-60
-        transition-all duration-300
-      "></span>
+      <span className="pointer-events-none absolute inset-0 rounded-full border border-white/30 opacity-0 group-hover:opacity-60 transition-all duration-300"></span>
 
       <span className="relative z-10">{text}</span>
     </button>
@@ -110,28 +98,38 @@ const Navbar = () => {
             w-[190px] h-[52px] rounded-full
             relative overflow-hidden
 
-            text-white font-satoshi text-sm font-medium
+            text-white font-satoshi text-[15px] sm:text-[16px] md:text-[18px] font-medium
 
-            backdrop-blur-[14px]
-            bg-white/15
-            border border-white/30
+            bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))]
+            backdrop-blur-[10px]
+            [-webkit-backdrop-filter:blur(10px)]
+            border border-white/[0.01]
 
-            shadow-[0_8px_24px_rgba(0,0,0,0.12),inset_0_1px_1px_rgba(255,255,255,0.4)]
+            shadow-[inset_1px_1px_2px_rgba(255,255,255,0.25),inset_-1px_-1px_2px_rgba(255,255,255,0.05),0px_2px_20px_rgba(0,0,0,0.10)]
 
             transition-all duration-300 ease-out
 
             hover:scale-[1.02]
             hover:-translate-y-[2px]
-            hover:bg-white/20
-            hover:border-white/50
-            hover:shadow-[0_16px_40px_rgba(0,0,0,0.18),inset_0_1px_2px_rgba(255,255,255,0.6)]
+            hover:bg-[linear-gradient(135deg,rgba(255,255,255,0.10),rgba(255,255,255,0.03))]
+            hover:shadow-[inset_1px_1px_2px_rgba(255,255,255,0.28),inset_-1px_-1px_2px_rgba(255,255,255,0.06),0px_6px_24px_rgba(0,0,0,0.12)]
           ">
 
-            {/* Base Light */}
+            <span className="pointer-events-none absolute inset-0 rounded-full bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))]" />
+
+            <span className="pointer-events-none absolute inset-0 rounded-full border border-white/[0.01]" />
+
+            {/* Light edge reflection */}
             <span className="
               absolute inset-0 rounded-full pointer-events-none
-              bg-gradient-to-b from-white/50 to-white/5
-              opacity-40
+              bg-[linear-gradient(135deg,rgba(255,255,255,0.10),rgba(255,255,255,0.02))]
+              opacity-100
+            " />
+
+            {/* Soft inner + outer light illusion */}
+            <span className="
+              absolute inset-[1px] rounded-full pointer-events-none
+              shadow-[inset_1px_1px_2px_rgba(255,255,255,0.25),inset_-1px_-1px_2px_rgba(255,255,255,0.05),inset_0_1px_0_rgba(255,255,255,0.18),inset_0_-1px_0_rgba(0,0,0,0.08)]
             "></span>
 
             {/* Shine */}
@@ -194,27 +192,35 @@ const Navbar = () => {
                   group mt-3 w-full flex items-center justify-center gap-2
                   px-4 py-2.5 rounded-full relative overflow-hidden
 
-                  text-white font-satoshi text-sm font-medium
+                  text-white font-satoshi text-[15px] sm:text-[16px] font-medium
 
-                  bg-white/15 backdrop-blur-[14px] border border-white/30
-                  shadow-[0_8px_24px_rgba(0,0,0,0.12),inset_0_1px_1px_rgba(255,255,255,0.4)]
+                  bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))] backdrop-blur-[10px] [-webkit-backdrop-filter:blur(10px)] border border-white/[0.01]
+                  shadow-[inset_1px_1px_2px_rgba(255,255,255,0.25),inset_-1px_-1px_2px_rgba(255,255,255,0.05),0px_2px_20px_rgba(0,0,0,0.10)]
 
                   transition-all duration-300 ease-out
 
-                  hover:bg-white/20
-                  hover:border-white/50
-                  hover:shadow-[0_16px_40px_rgba(0,0,0,0.18),inset_0_1px_2px_rgba(255,255,255,0.6)]
+                  hover:bg-[linear-gradient(135deg,rgba(255,255,255,0.10),rgba(255,255,255,0.03))]
+                  hover:shadow-[inset_1px_1px_2px_rgba(255,255,255,0.28),inset_-1px_-1px_2px_rgba(255,255,255,0.06),0px_6px_24px_rgba(0,0,0,0.12)]
 
-                  active:bg-white/20
+                  active:bg-[linear-gradient(135deg,rgba(255,255,255,0.10),rgba(255,255,255,0.03))]
                   active:scale-[0.99]
 
-                  ${mobileCtaActive ? 'bg-white/20 border-white/50 scale-[1.01]' : ''}
+                  ${mobileCtaActive ? 'scale-[1.01]' : ''}
                 `}
               >
+                <span className="pointer-events-none absolute inset-0 rounded-full bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))]" />
+
+                <span className="pointer-events-none absolute inset-0 rounded-full border border-white/[0.01]" />
+
                 <span className="
                   pointer-events-none absolute inset-0 rounded-full
-                  bg-gradient-to-b from-white/50 to-white/5
-                  opacity-40
+                  bg-[linear-gradient(135deg,rgba(255,255,255,0.10),rgba(255,255,255,0.02))]
+                  opacity-100
+                " />
+
+                <span className="
+                  absolute inset-[1px] rounded-full pointer-events-none
+                  shadow-[inset_1px_1px_2px_rgba(255,255,255,0.25),inset_-1px_-1px_2px_rgba(255,255,255,0.05),inset_0_1px_0_rgba(255,255,255,0.18),inset_0_-1px_0_rgba(0,0,0,0.08)]
                 " />
 
                 <span className="absolute inset-0 rounded-full pointer-events-none overflow-hidden">
