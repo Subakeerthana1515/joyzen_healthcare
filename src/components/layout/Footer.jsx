@@ -11,11 +11,17 @@ const Footer = () => {
           <div className="flex flex-col gap-[214px] sm:gap-[300px] md:gap-[364px] lg:gap-[428px] mt-[30px] sm:mt-[45px] md:mt-[60px]">
             {/* Top Contact Info */}
             <div className="flex flex-col md:flex-row gap-[16px] sm:gap-[20px] md:gap-[30px] lg:gap-[40px] justify-start md:justify-end items-start md:items-center w-full text-center md:text-left">
-              <p className="font-['Epilogue'] text-[12px] sm:text-[13px] md:text-[14px] font-medium leading-[13px] sm:leading-[14px] md:leading-[15px] text-black">
-                Email: info@joyzenlife.com
+              <p className="group font-['Epilogue'] text-[14px] sm:text-[15px] md:text-[16px] font-medium leading-[15px] sm:leading-[16px] md:leading-[17px] text-black">
+                <span className="relative inline-block">
+                  <span>Email: info@joyzenlife.com</span>
+                  <span className="absolute left-0 -bottom-[2px] h-[1px] w-full origin-left scale-x-0 bg-black/80 transition-transform duration-300 ease-out group-hover:scale-x-100" />
+                </span>
               </p>
-              <p className="font-['Epilogue'] text-[12px] sm:text-[13px] md:text-[14px] font-medium leading-[13px] sm:leading-[14px] md:leading-[15px] text-black">
-                Instagram: @joyzen.in
+              <p className="group font-['Epilogue'] text-[14px] sm:text-[15px] md:text-[16px] font-medium leading-[15px] sm:leading-[16px] md:leading-[17px] text-black">
+                <span className="relative inline-block">
+                  <span>Instagram: @joyzen.in</span>
+                  <span className="absolute left-0 -bottom-[2px] h-[1px] w-full origin-left scale-x-0 bg-black/80 transition-transform duration-300 ease-out group-hover:scale-x-100" />
+                </span>
               </p>
             </div>
             

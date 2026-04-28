@@ -23,6 +23,28 @@ const FeaturesSection = () => {
   const glassTile =
     'relative overflow-hidden rounded-[16px] sm:rounded-[20px] md:rounded-[24px] bg-white/[0.08] backdrop-blur-[18px] [-webkit-backdrop-filter:blur(18px)] shadow-[0_10px_30px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.20),inset_0_0_16px_rgba(20,28,42,0.10)] transition-all duration-300 will-change-transform hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.26),inset_0_0_20px_rgba(20,28,42,0.12)] before:content-[\'\'] before:absolute before:inset-0 before:rounded-[inherit] before:pointer-events-none before:bg-[linear-gradient(120deg,rgba(255,255,255,0.35)_0%,rgba(255,255,255,0)_60%)] before:opacity-35 after:content-[\'\'] after:absolute after:inset-[1px] after:rounded-[inherit] after:pointer-events-none after:shadow-[inset_0_0_10px_rgba(28,36,58,0.08)]';
 
+  const renderMobileFeatureCard = (feature, i) => (
+    <div
+      key={i}
+      className={`${glassTile} group flex gap-4 items-start px-4 py-4 cursor-default`}
+    >
+      <span
+        className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-[12px] font-[600] text-[#000000] mt-[2px]"
+        style={{ background: 'rgba(255,255,255,0.5)', border: '1px solid rgba(255,255,255,0.6)' }}
+      >
+        {i + 1}
+      </span>
+      <div className="flex flex-col gap-1">
+        <h3 className="text-[16px] font-satoshi font-[600] leading-[22px] text-[#000000]">
+          {feature.title}
+        </h3>
+        <p className="text-[13px] font-satoshi font-normal leading-[18px] text-[#000000]/80">
+          {feature.desc}
+        </p>
+      </div>
+    </div>
+  );
+
   return (
     <section className="w-full relative overflow-hidden isolate bg-[#f2f2f2]">
 {/* BACKGROUND BLOBS — FIXED */}
@@ -85,62 +107,32 @@ const FeaturesSection = () => {
 
       {/* ── MOBILE LAYOUT (below sm) ── */}
       <div className="sm:hidden relative z-10 w-full px-4 py-12">
-        {/* Logo */}
-        <div className="flex justify-center mb-8">
-          <img src="/images/img_copy_of_carbon_black.svg" alt="Joyzen" className="w-[120px] h-auto" />
-        </div>
-
-        {/* Feature list */}
-        <div className="flex flex-col gap-3 mb-6">
-          {features.map((f, i) => (
-            <div
-              key={i}
-              className="group flex gap-4 items-start px-4 py-4 rounded-[14px] cursor-default transition-all duration-300"
-              style={{
-                background: 'rgba(255,255,255,0.22)',
-                backdropFilter: 'blur(16px)',
-                WebkitBackdropFilter: 'blur(16px)',
-                border: '1px solid rgba(255,255,255,0.4)',
-                boxShadow: '0 4px 16px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.5)',
-                transition: 'background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease',
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.background = 'rgba(255,255,255,0.42)';
-                e.currentTarget.style.boxShadow = '0 8px 28px rgba(0,0,0,0.10), inset 0 1px 0 rgba(255,255,255,0.7)';
-                e.currentTarget.style.transform = 'translateY(-2px)';
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.background = 'rgba(255,255,255,0.22)';
-                e.currentTarget.style.boxShadow = '0 4px 16px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.5)';
-                e.currentTarget.style.transform = 'translateY(0)';
-              }}
-            >
-              {/* Number badge */}
-              <span
-                className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-[12px] font-[600] text-[#000000] mt-[2px]"
-                style={{ background: 'rgba(255,255,255,0.5)', border: '1px solid rgba(255,255,255,0.6)' }}
-              >
-                {i + 1}
-              </span>
-              <div className="flex flex-col gap-1">
-                <h3 className="text-[16px] font-satoshi font-[600] leading-[22px] text-[#000000]">
-                  {f.title}
-                </h3>
-                <p className="text-[13px] font-satoshi font-normal leading-[18px] text-[#000000]/80">
-                  {f.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Images stacked */}
-        <div className="flex flex-col gap-3">
-          <div className={`${glassTile}`}>
-            <img src="/images/img_nurse_showing_m.png" alt="Healthcare professional" className="w-full h-[180px] object-cover" />
+        <div className="flex flex-col gap-5">
+          {/* Logo */}
+          <div className="flex justify-center">
+            <img src="/images/img_copy_of_carbon_black.svg" alt="Joyzen" className="w-[120px] h-auto" />
           </div>
+
+          {/* Card 1 */}
+          {renderMobileFeatureCard(features[0], 0)}
+
+          {/* Card 2 */}
+          {renderMobileFeatureCard(features[1], 1)}
+
+          {/* Image 1 */}
           <div className={`${glassTile}`}>
-            <img src="/images/img_young_woman_doctor_s_office.png" alt="Doctor consultation" className="w-full h-[180px] object-cover" />
+            <img src="/images/img_nurse_showing_m.png" alt="Healthcare professional" className="w-full aspect-[4/3] object-cover rounded-[inherit]" />
+          </div>
+
+          {/* Card 3 */}
+          {renderMobileFeatureCard(features[2], 2)}
+
+          {/* Card 4 */}
+          {renderMobileFeatureCard(features[3], 3)}
+
+          {/* Image 2 */}
+          <div className={`${glassTile}`}>
+            <img src="/images/img_young_woman_doctor_s_office.png" alt="Doctor consultation" className="w-full aspect-[4/3] object-cover rounded-[inherit]" />
           </div>
         </div>
       </div>
