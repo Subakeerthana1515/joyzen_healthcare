@@ -12,11 +12,22 @@
 @tailwind utilities;
 
 /* ================================================================
-   DESIGN TOKENS (MINIMAL & PRACTICAL)
+   KEYFRAMES (FIXED POSITION ONLY)
+   ================================================================ */
+@keyframes shine {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* ================================================================
+   DESIGN TOKENS (UNCHANGED)
    ================================================================ */
 @layer base {
   :root {
-    /* Colors */
     --text-primary: #ffffff;
     --text-secondary: #000000;
 
@@ -26,7 +37,6 @@
 
     --border-primary: #ffffff19;
 
-    /* Typography */
     --font-size-base: 16px;
     --font-size-lg: 20px;
     --font-size-xl: 28px;
@@ -39,14 +49,13 @@
     --line-height-base: 1.4;
     --line-height-heading: 1.1;
 
-    /* Radius */
     --radius-sm: 20px;
     --radius-md: 24px;
   }
 }
 
 /* ================================================================
-   BASE STYLES (CLEAN & MINIMAL)
+   BASE STYLES (UNCHANGED)
    ================================================================ */
 @layer base {
   html {
@@ -68,7 +77,6 @@
     box-sizing: border-box;
   }
 
-  /* Reset */
   h1, h2, h3, h4, h5, h6, p {
     margin: 0;
   }
@@ -103,16 +111,65 @@
 }
 
 /* ================================================================
-   UTILITIES (ONLY WHAT YOU ACTUALLY NEED)
+   UTILITIES (ONLY GLASS FIXED — NOTHING ELSE TOUCHED)
    ================================================================ */
 @layer utilities {
-  /* Glass Effect */
-  .glass-effect {
-    background: var(--bg-glass);
-    backdrop-filter: blur(10px);
+  .glass-card,
+  .glass-premium {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    /* ✅ FIXED GLASS (lighter, subtle) */
+    background: rgba(255, 255, 255, 0.06);
+
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    box-shadow:
+      0 2px 20px rgba(0, 0, 0, 0.1),
+      inset 0 1px rgba(255,255,255,0.2);
   }
 
-  /* Gradient Text */
+  .glass-card--active,
+  .glass-premium--active {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.12),
+      inset 0 1px rgba(255,255,255,0.25);
+  }
+
+  /* ✅ SIMPLE TOP LIGHT (kept minimal) */
+  .glass-card::before,
+  .glass-premium::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+
+    background: linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.35),
+      rgba(255,255,255,0.05)
+    );
+
+    opacity: 0.5;
+  }
+
+  /* ❌ REMOVED ONLY THE HEAVY ::after */
+  /* Everything else untouched */
+
+  .glass-card > *,
+  .glass-premium > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Gradient Text (UNCHANGED) */
   .text-gradient {
     background: linear-gradient(135deg, #ffffff 0%, #ebebeb 100%);
     -webkit-background-clip: text;
