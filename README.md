@@ -1,102 +1,68 @@
-# React + Vite + Tailwind CSS Project
+# Joyzen Health System
 
-A modern React-based project utilizing the latest frontend technologies and tools for building responsive web applications.
+Joyzen Health System is a responsive healthcare landing page built with React and Tailwind CSS. It presents a polished brand experience for an integrated reproductive and long-term care service, with premium visuals, smooth section flow, and mobile-friendly layouts.
 
-## 🚀 Features
+## Features
 
-- **React 18** - React version with improved rendering and concurrent features
-- **Vite** - Lightning-fast build tool and development server
-- **TailwindCSS** - Utility-first CSS framework with extensive customization
-- **React Router** - Declarative routing for React applications
+- Responsive hero section with full-width visual treatment
+- Glassmorphism-based feature cards and call-to-action sections
+- Clean navigation with mobile menu support
+- Structured content sections for brand storytelling
+- Optimized layout for desktop, tablet, and mobile screens
 
-## 📋 Prerequisites
+## Tech Stack
 
-- Node.js (v14.x or higher)
-- npm or yarn
+- React
+- Vite
+- Tailwind CSS
+- React Helmet
+- JavaScript
 
-
-## 🛠️ Installation
+## Installation
 
 1. Install dependencies:
-  ```bash
-  npm install
-  # or
-  yarn install
-  ```
+   ```bash
+   npm install
+   ```
 
-2. Start the server:
-  ```bash
-  npm run start
-  # or
-  yarn start
-  ```
+2. Start the development server:
+   ```bash
+   npm run start
+   ```
 
-## 📁 Project Structure
+3. Build for production:
+   ```bash
+   npm run build
+   ```
 
-```
-/
-├── public/              # Static assets
+4. Preview the production build:
+   ```bash
+   npm run preview
+   ```
+
+## Usage
+
+- Open the app in a browser after starting the development server.
+- Scroll through the page to view the brand sections, feature cards, and call-to-action area.
+- Use the navigation on smaller screens through the mobile menu.
+
+## Folder Structure
+
+```text
+joyzen_healthcare/
+├── public/
 ├── src/
-│   ├── components/      # Reusable UI components
-│   ├── pages/           # Page components
-│   ├── styles/          # Global styles and Tailwind configuration
-│   ├── App.jsx          # Main application component
-│   ├── main.jsx         # Application entry point
-│   └── Routes.jsx       # Application routes
-├── index.html           # HTML template
-├── package.json         # Project dependencies and scripts
-├── postcss.config.js    # PostCSS configuration for Tailwind
-├── tailwind.config.js   # Tailwind CSS configuration
-├── vite.config.js       # Vite configuration
+│   ├── components/
+│   │   ├── layout/
+│   │   ├── sections/
+│   │   └── ui/
+│   ├── styles/
+│   ├── App.jsx
+│   └── main.jsx
+├── index.html
+├── package.json
+├── postcss.config.js
+├── tailwind.config.js
+├── vite.config.js
+└── README.md
 ```
-
-## 🧩 Adding Routes
-
-To add new routes to the application, update the `Routes.jsx` file:
-
-```jsx
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-
-// Import page components
-import HomePage from "./pages/HomePage";
-import AboutPage from "./pages/AboutPage";
-
-const AppRoutes = () => {
-  return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
-      </Routes>
-    </Router>
-  );
-};
-
-export default AppRoutes;
-```
-
-## 🎨 Styling
-
-This project uses Tailwind CSS for styling. The configuration includes:
-
-- Utility-first approach for rapid development
-- Custom theme configuration
-- Responsive design utilities
-- PostCSS and Autoprefixer integration
-
-## 📦 Deployment
-
-Build the application for production:
-
-```bash
-npm run build
-```
-
-## 🙏 Acknowledgments
-
-- Built with [Rocket.new](https://rocket.new)
-- Powered by React and Vite
-- Styled with Tailwind CSS
-
-Built with ❤️ on Rocket.new
